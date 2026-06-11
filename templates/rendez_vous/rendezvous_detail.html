@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Détails du rendez‑vous</h2>
+
+    <ul class="list-group">
+        <li class="list-group-item"><strong>Patient:</strong> {{ rendezvous.patient }}</li>
+        <li class="list-group-item"><strong>Médecin:</strong> {{ rendezvous.medecin }}</li>
+        <li class="list-group-item"><strong>Date:</strong> {{ rendezvous.date_rendez_vous }}</li>
+        <li class="list-group-item"><strong>Statut:</strong> {{ rendezvous.get_statut_display }}</li>
+        <li class="list-group-item"><strong>Motif:</strong> {{ rendezvous.motif }}</li>
+    </ul>
+
+    <a class="btn btn-secondary mt-3" href="{% url 'rendez_vous:list' %}">Retour</a>
+
+</div>
+
+{% endblock %}

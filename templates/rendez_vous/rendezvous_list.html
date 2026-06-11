@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>
+        Rendez-vous
+        <button class="btn btn-primary float-end" data-bs-toggle="modal" data-bs-target="#rendezvousModal">Nouveau rendez-vous</button>
+    </h2>
+
+    <table class="table mt-3">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Médecin</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in rendezvous_list %}
+            <tr>
+                <td>{{ r.patient }}</td>
+                <td>{{ r.medecin }}</td>
+                <td>{{ r.date_rendez_vous }}</td>
+                {% if r.statut == 'en_attente' %}
+                    <td><span class="badge bg-warning">En attente</span></td>
+                {% elif r.statut == 'confirme' %}
+                    <td><span class="badge bg-success">Confirmé</span></td>
+                {% elif r.statut == 'annule' %}
+              {% elif r.statut == '	Terminé' %}
+                    <td><span class="badge bg-success">Confirmé</span></td>
+                {% elif r.statut == 'annule' %}
+                    <td><span class="badge bg-danger">Annulé</span></td>
+                {% else %}
+                    <td><span class="badge bg-secondary">{{ r.get_statut_display }}</span></td>
+                {% endif %}
+                <td>
+                    <a class="btn btn-sm btn-outline-primary" href="{% url 'rendez_vous:detail' r.pk %}">Voir</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{% url 'rendez_vous:update' r.pk %}">Éditer</a>
+                    <a class="btn btn-sm btn-outline-danger" href="{% url 'rendez_vous:delete' r.pk %}">Supprimer</a>
+                    {% if user.role == 'doctor' or user.role == 'medecin' %}
+                        {% if not r.consultation %}
+                            <a class="btn btn-sm btn-outline-success ms-1" href="{% url 'consultations:create_from_rendezvous' r.pk %}">Consultation</a>
+                        {% else %}
+                            <span class="badge bg-success ms-1">Consultée</span>
+                        {% endif %}
+                    {% elif r.consultation %}
+                        <span class="badge bg-success ms-1">Consultée</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">Aucun rendez-vous trouvé.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('rendezvousModalForm');
+    const submitBtn = document.getElementById('rendezSubmitBtn');
+    const alertBox = document.getElementById('rendezModalAlert');
+
+    if (!form || !submitBtn || !alertBox) {
+        return;
+    }
+
+    submitBtn.addEventListener('click', function () {
+        const url = form.getAttribute('action');
+        const formData = new FormData(form);
+
+        fetch(url, {
+            method: 'POST',
+            body: formData,
+            credentials: 'same-origin',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        }).then(response => {
+            if (response.redirected) {
+                var modalEl = document.getElementById('rendezvousModal');
+                var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                modal.hide();
+                window.location.reload();
+                return;
+            }
+
+            return response.text().then(text => {
+                alertBox.classList.remove('d-none');
+                alertBox.classList.remove('alert-success');
+                alertBox.classList.add('alert-danger');
+                alertBox.innerHTML = text;
+            });
+        }).catch(err => {
+            alertBox.classList.remove('d-none');
+            alertBox.classList.add('alert-danger');
+            alertBox.textContent = 'Erreur: ' + (err.message || err);
+        });
+    });
+});
+</script>
+{% endblock %}

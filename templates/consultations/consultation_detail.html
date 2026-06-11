@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Détails de la consultation</h2>
+      <p class="text-muted mb-0">Informations complètes de la consultation sélectionnée.</p>
+    </div>
+    <div>
+      <a class="btn btn-outline-secondary" href="{% url 'consultations:list' %}">Retour aux consultations</a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="list-group list-group-flush">
+        <div class="list-group-item"><strong>Patient :</strong> {{ consultation.patient.user.get_full_name }}</div>
+        <div class="list-group-item"><strong>Médecin :</strong> {{ consultation.medecin.user.get_full_name }}</div>
+        <div class="list-group-item"><strong>Date :</strong> {{ consultation.date_consultation }}</div>
+        {% if consultation.rendez_vous %}
+          <div class="list-group-item"><strong>Rendez-vous :</strong> {{ consultation.rendez_vous.date_rendez_vous }}</div>
+          <div class="list-group-item"><strong>Statut du rendez-vous :</strong> {{ consultation.rendez_vous.get_statut_display }}</div>
+        {% endif %}
+        <div class="list-group-item"><strong>Température :</strong> {{ consultation.temperature|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Poids :</strong> {{ consultation.poids|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Tension artérielle :</strong> {{ consultation.tension_arterielle|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Fréquence cardiaque :</strong> {{ consultation.frequence_cardiaque|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Diagnostic :</strong> {{ consultation.diagnostic|linebreaksbr|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Traitement :</strong> {{ consultation.traitement|linebreaksbr|default:'N/A' }}</div>
+        <div class="list-group-item"><strong>Observations :</strong> {{ consultation.observations|linebreaksbr|default:'N/A' }}</div>
+      </div>
+
+      <div class="mt-4 d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" href="{% url 'consultations:update' consultation.pk %}">Modifier</a>
+        {% if user.role != 'patient' %}
+          <a class="btn btn-success" href="{% url 'consultations:examen_create' consultation.pk %}">Ajouter des examens</a>
+          <a class="btn btn-info" href="{% url 'consultations:ordonnance_create' consultation.pk %}">Ajouter une ordonnance</a>
+        {% endif %}
+        <a class="btn btn-warning" href="{% url 'consultations:examen_list' consultation.pk %}">Voir les examens</a>
+        <a class="btn btn-outline-primary" href="{% url 'consultations:ordonnance_list' consultation.pk %}">Voir les ordonnances</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

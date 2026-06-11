@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Dossier Médical</h2>
+      <p class="text-muted">Fiche complète du patient</p>
+    </div>
+
+    <a href="{% url 'patients:list_dossiers' %}" class="btn btn-outline-secondary">
+      Retour
+    </a>
+  </div>
+
+  <div class="row">
+
+    <!-- COLONNE PATIENT -->
+    <div class="col-md-4">
+
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body text-center">
+
+          <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center mx-auto mb-3"
+               style="width:80px;height:80px;font-size:28px;">
+            {{ dossier.patient.user.get_full_name|slice:":1" }}
+          </div>
+
+          <h5 class="mb-0">
+            {{ dossier.patient.user.get_full_name }}
+          </h5>
+
+          <p class="text-muted mb-1">Patient</p>
+          <div class="mt-3">
+
+  <div class="alert alert-light border text-start">
+
+    <div class="d-flex justify-content-between">
+      <strong>🩸 Groupe sanguin</strong>
+
+      <span class="badge bg-danger">
+        {{ dossier.patient.groupe_sanguin|default:"N/A" }}
+      </span>
+    </div>
+
+  </div>
+
+</div>
+
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+          <h6 class="text-primary mb-3">Informations</h6>
+
+          <p class="mb-1">
+            <strong>Date création :</strong><br>
+            {{ dossier.date_creation|date:"d/m/Y H:i" }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Dernière modification :</strong><br>
+            {{ dossier.date_modification|date:"d/m/Y H:i" }}
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLONNE DOSSIER -->
+    <div class="col-md-8">
+
+      <!-- ALLERGIES -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+          <h6 class="text-danger">Allergies</h6>
+          <p>{{ dossier.allergies|default:"Aucune information" }}</p>
+
+        </div>
+      </div>
+
+      <!-- ANTÉCÉDENTS MÉDICAUX -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+          <h6 class="text-warning">Antécédents médicaux</h6>
+          <p>{{ dossier.antecedents_medicaux|default:"Aucun" }}</p>
+
+        </div>
+      </div>
+
+      <!-- CHIRURGICAUX -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+          <h6 class="text-info">Antécédents chirurgicaux</h6>
+          <p>{{ dossier.antecedents_chirurgicaux|default:"Aucun" }}</p>
+
+        </div>
+      </div>
+
+      <!-- FAMILIAUX -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+          <h6 class="text-success">Antécédents familiaux</h6>
+
+          {% if dossier.antecedents_familiaux.all %}
+            <ul class="mb-0">
+              {% for ant in dossier.antecedents_familiaux.all %}
+                <li>{{ ant.nom }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>Aucun</p>
+          {% endif %}
+
+        </div>
+      </div>
+
+      <!-- TRAITEMENTS -->
+      <div class="card shadow-sm border-0 mb-3">
+        <div class="card-body">
+
+          <h6 class="text-primary">Traitements en cours</h6>
+          <p>{{ dossier.traitements_en_cours|default:"Aucun traitement" }}</p>
+
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="d-flex gap-2 mt-3">
+
+        <a href="#" class="btn btn-warning">
+          Modifier
+        </a>
+
+        <a href="#" class="btn btn-danger">
+          Supprimer
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}

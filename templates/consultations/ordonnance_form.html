@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            {% if object %}
+                <h2>Modifier une ordonnance</h2>
+                <p class="text-muted">Mettez a jour cette ordonnance.</p>
+            {% else %}
+                <h2>Ajouter une ordonnance</h2>
+                <p class="text-muted">Enregistrez une ordonnance pour cette consultation.</p>
+            {% endif %}
+        </div>
+        {% if consultation %}
+            <a class="btn btn-outline-secondary" href="{% url 'consultations:ordonnance_list' consultation.pk %}">Retour aux ordonnances</a>
+        {% else %}
+            <a class="btn btn-outline-secondary" href="{% url 'consultations:list' %}">Retour aux consultations</a>
+        {% endif %}
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if formset %}
+                    {{ formset.management_form }}
+                    {% for form in formset.forms %}
+                        <div class="border rounded p-3 mb-3">
+                            <h5 class="mb-3">Medicament {{ forloop.counter }}</h5>
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {{ form.non_field_errors }}
+                                </div>
+                            {% endif %}
+                            {% for field in form.visible_fields %}
+                                <div class="mb-3">
+                                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                        <div class="form-text">{{ field.help_text }}</div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <div class="text-danger">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                    {% for field in form.visible_fields %}
+                        <div class="mb-3">
+                            <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                            {% for error in field.errors %}
+                                <div class="text-danger">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">Enregistrer l'ordonnance</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

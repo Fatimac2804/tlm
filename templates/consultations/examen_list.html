@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Examens complémentaires</h2>
+      <p class="text-muted">Liste des examens associés à cette consultation. du patient {{ consultation.patient.user.get_full_name }}</p>
+    </div>
+    <a class="btn btn-outline-secondary" href="{% url 'consultations:list' %}">Retour aux consultations</a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      {% if examens %}
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Type d'examen</th>
+                <th>Résultat</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for examen in examens %}
+                <tr>
+                  <td>{{ examen.type_examen }}</td>
+                  <td>{{ examen.resultat|linebreaksbr|default:'non renseigné' }}</td>
+                  <td>
+                    {% if user.role != 'patient' %}
+                      <a class="btn btn-sm btn-outline-secondary" href="{% url 'consultations:examen_update' consultation.pk examen.pk %}">
+                        {% if examen.resultat %}Modifier{% else %}Ajouter résultat{% endif %}
+                      </a>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">Aucun examen trouvé pour cette consultation.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

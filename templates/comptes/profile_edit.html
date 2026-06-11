@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title mb-4">Modifier mon profil</h4>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="mb-3">
+          {{ form.first_name.label_tag }}
+          {{ form.first_name }}
+          {{ form.first_name.errors }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.last_name.label_tag }}
+          {{ form.last_name }}
+          {{ form.last_name.errors }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.email.label_tag }}
+          {{ form.email }}
+          {{ form.email.errors }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.phone.label_tag }}
+          {{ form.phone }}
+          {{ form.phone.errors }}
+        </div>
+
+        {% if is_patient and patient_form %}
+          <hr>
+          <h5 class="mt-4">Données patient</h5>
+
+          {{ patient_form.non_field_errors }}
+
+          <div class="mb-3">
+            {{ patient_form.date_naissance.label_tag }}
+            {{ patient_form.date_naissance }}
+            {{ patient_form.date_naissance.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ patient_form.sexe.label_tag }}
+            {{ patient_form.sexe }}
+            {{ patient_form.sexe.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ patient_form.groupe_sanguin.label_tag }}
+            {{ patient_form.groupe_sanguin }}
+            {{ patient_form.groupe_sanguin.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ patient_form.adresse.label_tag }}
+            {{ patient_form.adresse }}
+            {{ patient_form.adresse.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ patient_form.photo_profil.label_tag }}
+            {{ patient_form.photo_profil }}
+            {{ patient_form.photo_profil.errors }}
+          </div>
+        {% endif %}
+
+        {% if is_doctor and doctor_form %}
+          <hr>
+          <h5 class="mt-4">Données médecin</h5>
+
+          {{ doctor_form.non_field_errors }}
+
+          <div class="mb-3">
+            {{ doctor_form.specialite.label_tag }}
+            {{ doctor_form.specialite }}
+            {{ doctor_form.specialite.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ doctor_form.numero_licence.label_tag }}
+            {{ doctor_form.numero_licence }}
+            {{ doctor_form.numero_licence.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ doctor_form.numero_telephone.label_tag }}
+            {{ doctor_form.numero_telephone }}
+            {{ doctor_form.numero_telephone.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ doctor_form.adresse_cabinet.label_tag }}
+            {{ doctor_form.adresse_cabinet }}
+            {{ doctor_form.adresse_cabinet.errors }}
+          </div>
+
+          <div class="mb-3">
+            {{ doctor_form.photo_profil.label_tag }}
+            {{ doctor_form.photo_profil }}
+            {{ doctor_form.photo_profil.errors }}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{% url 'comptes:profile' %}" class="btn btn-secondary ms-2">Annuler</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

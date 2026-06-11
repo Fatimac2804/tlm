@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      {% if object %}
+        <h2>Modifier le dossier médical</h2>
+        <p class="text-muted">Mise à jour des informations du dossier patient.</p>
+      {% else %}
+        <h2>Nouveau dossier médical</h2>
+        <p class="text-muted">Création d’un dossier médical pour un patient.</p>
+      {% endif %}
+    </div>
+
+    <a class="btn btn-outline-secondary" href="{% url 'patients:list_dossiers' %}">
+      Retour
+    </a>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+
+          {% for field in form %}
+            <div class="col-md-6">
+
+              <label class="form-label" for="{{ field.id_for_label }}">
+                {{ field.label }}
+              </label>
+
+              {{ field }}
+
+              {% if field.help_text %}
+                <div class="form-text">{{ field.help_text }}</div>
+              {% endif %}
+
+              {% for error in field.errors %}
+                <div class="text-danger small">
+                  {{ error }}
+                </div>
+              {% endfor %}
+
+            </div>
+          {% endfor %}
+
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-success">
+            Enregistrer
+          </button>
+
+          <a href="{% url 'patients:list' %}" class="btn btn-secondary">
+            Annuler
+          </a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

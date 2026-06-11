@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Supprimer rendez‑vous</h2>
+
+    <p>Confirmez la suppression du rendez‑vous de <strong>{{ object.patient }}</strong> le <strong>{{ object.date_rendez_vous }}</strong>.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Supprimer</button>
+        <a class="btn btn-secondary" href="{% url 'rendez_vous:list' %}">Annuler</a>
+    </form>
+
+</div>
+
+{% endblock %}

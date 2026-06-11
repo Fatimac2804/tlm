@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Dossiers médicaux</h2>
+      <p class="text-muted">Gestion des dossiers patients</p>
+    </div>
+
+    {% if user.role == 'patient' %}
+      <a href="{% url 'patients:create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Nouveau dossier
+      </a>
+    {% else %}
+      <div class="input-group w-50">
+        <input type="text" class="form-control" placeholder="Rechercher un patient..." id="search-input">
+        <button class="btn btn-outline-secondary">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+
+    {% for dossier in dossiers %}
+      <div class="col-md-6 col-lg-4">
+
+        <div class="card border-0 shadow-sm h-100 hover-shadow">
+
+          <div class="card-body">
+
+            <div class="d-flex align-items-center mb-3">
+
+              <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center"
+                   style="width:45px;height:45px;font-weight:bold;">
+                {{ dossier.patient.user.first_name|default:"P"|slice:":1" }}
+              </div>
+              <div class="rounded-circle bg-success text-white d-flex justify-content-center align-items-center ms-2"
+                   style="width:30px;height:30px;font-size:0.8rem;">
+                {{ dossier.patient.groupe_sanguin }}
+              </div>  
+
+
+              <div class="ms-3">
+                <h6 class="mb-0">
+                  {{ dossier.patient.user.get_full_name }}
+                </h6>
+                <small class="text-muted">Patient</small>
+              </div>
+
+            </div>
+
+            <hr>
+
+     
+            <p class="mb-1">
+              <strong>N° dossier :</strong> {{ dossier.id }}
+            </p>
+
+            <p class="mb-1">
+              <strong>Date :</strong> {{ dossier.date_creation|date:"d/m/Y" }}
+            </p>
+
+            <p class="mb-2">
+              <strong> GROUPE SANGUIN</strong>
+              <span class="badge bg-success">{{ dossier.statut }}</span>
+            </p>
+
+          
+            <div class="d-flex justify-content-between mt-3">
+
+              <a href="{% url 'patients:detail' dossier.id %}" class="btn btn-sm btn-outline-info">
+                Voir
+              </a>
+
+              <a href="{% url 'patients:update' dossier.id %}" class="btn btn-sm btn-outline-warning">
+                Modifier
+              </a>
+
+              <a href="{% url 'patients:delete' dossier.id %}" class="btn btn-sm btn-outline-danger">
+                Supprimer
+              </a>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info text-center">
+          Aucun dossier médical trouvé.
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+
+</div>
+
+<style>
+.hover-shadow:hover {
+  transform: translateY(-5px);
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+</style>
+
+{% endblock %}
